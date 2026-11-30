@@ -244,3 +244,13 @@ try:
     json.dump(pi, open(PI, "w"), separators=(",", ":"))
     print("v3 rosters: on rosters", len(ROS), "practice squad", sum(1 for _, a in ROS.values() if (a.get("status") or {}).get("name") == "Practice Squad"), "profiles made", made, "set FA (on no roster)", fa, "pindex", len(pi["p"]))
 except Exception as e: print("v3 roster reconcile skipped:", e)
+
+# Honor Bet Lab official_game_status / gold holds over a lagging ESPN Doubtful/Q stamp
+# (Watson, Nov 30 2026). Runs last so the ESPN own-status pass cannot revert them.
+# After a hold expires, Bet Lab gold matches the live feed and this is a no-op.
+try:
+    import betlab_hub_status as _BHS
+    _n, _ch, _src = _BHS.apply_to_players_dir(D)
+    print("betlab hub status:", _n, "profiles patched from", _src)
+except Exception as _e:
+    print("betlab hub status skipped:", _e)

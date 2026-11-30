@@ -460,6 +460,14 @@ def main():
     # 3) official hub statuses override unconfirmed chrome
     hub = load_hub_status(by_name)
     sources_used.append("hub_players+v2.inj")
+    try:
+        import betlab_hub_status as _BHS
+        hub, _bn, _bsrc = _BHS.enrich_hub_status(hub)
+        if _bn:
+            sources_used.append("betlab_official:%s" % _bsrc)
+            print("status_overlay: betlab official holds applied", _bn)
+    except Exception as _e:
+        print("status_overlay: betlab official merge skipped:", _e)
     for aid, h in hub.items():
         st = h.get("status") or ""
         key = aid

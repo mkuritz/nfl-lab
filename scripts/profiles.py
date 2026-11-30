@@ -136,3 +136,9 @@ for e in ids:
     idx.append([e, name, team, pos])
 json.dump({"updated": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "p": sorted(idx, key=lambda x: x[1])}, open(os.path.join(OUT, "pindex.json"), "w"), separators=(",", ":"))
 print("profiles", len(idx), "with games", sum(1 for e in ids if weekly.get(e)), "depth", len(depth), "inj", len(inj), "next", len(nextopp))
+try:
+    import betlab_hub_status as _BHS
+    _n, _ch, _src = _BHS.apply_to_players_dir(OUT)
+    print("betlab hub status:", _n, "profiles patched from", _src)
+except Exception as _e:
+    print("betlab hub status skipped:", _e)
