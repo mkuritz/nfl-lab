@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-02T20:11:44Z",
-  "updated_et": "Dec 2, 2026 \u00b7 3:11 PM ET",
+  "updated": "2026-12-02T20:21:25Z",
+  "updated_et": "Dec 2, 2026 \u00b7 3:21 PM ET",
   "ttl_hours": 6,
-  "expires": "2026-12-03T02:11:44Z",
+  "expires": "2026-12-03T02:21:25Z",
   "note": "Display-only status overlay. Auto-built each NFL Hub data run. Official confirmed statuses override unconfirmed labels. Client hides labels when this file or a row is older than 6 hours.",
   "sources": [
     "early_injury_adjust",
@@ -57,6 +57,22 @@
       "as_of": "2026-12-02T16:12:00Z",
       "expires": "2026-12-02T22:12:00Z",
       "p_inactive": 0.48
+    },
+    {
+      "aid": "4038941",
+      "player": "Justin Herbert",
+      "team": "LAC",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Coach Jim Harbaugh said that Herbert (concussion) remains in concussion protocol as of Monday, per reports.",
+      "as_of": "2026-12-02T19:43:00Z",
+      "expires": "2026-12-03T01:43:00Z",
+      "p_inactive": 0.48
     }
   ],
   "by_aid": {
@@ -107,6 +123,22 @@
       "as_of": "2026-12-02T16:12:00Z",
       "expires": "2026-12-02T22:12:00Z",
       "p_inactive": 0.48
+    },
+    "4038941": {
+      "aid": "4038941",
+      "player": "Justin Herbert",
+      "team": "LAC",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Coach Jim Harbaugh said that Herbert (concussion) remains in concussion protocol as of Monday, per reports.",
+      "as_of": "2026-12-02T19:43:00Z",
+      "expires": "2026-12-03T01:43:00Z",
+      "p_inactive": 0.48
     }
   },
   "by_name": {
@@ -156,6 +188,22 @@
       "note": "Strange (concussion) is feeling \"better and better\" and will see how he progresses through concussion protocol this week, Mia O'Brien of 1010 XL 92.5, per reports.",
       "as_of": "2026-12-02T16:12:00Z",
       "expires": "2026-12-02T22:12:00Z",
+      "p_inactive": 0.48
+    },
+    "justin herbert": {
+      "aid": "4038941",
+      "player": "Justin Herbert",
+      "team": "LAC",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Coach Jim Harbaugh said that Herbert (concussion) remains in concussion protocol as of Monday, per reports.",
+      "as_of": "2026-12-02T19:43:00Z",
+      "expires": "2026-12-03T01:43:00Z",
       "p_inactive": 0.48
     }
   }
