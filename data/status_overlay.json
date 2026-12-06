@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-06T21:51:30Z",
-  "updated_et": "Dec 6, 2026 \u00b7 4:51 PM ET",
+  "updated": "2026-12-06T22:01:46Z",
+  "updated_et": "Dec 6, 2026 \u00b7 5:01 PM ET",
   "ttl_hours": 6,
-  "expires": "2026-12-07T03:51:30Z",
+  "expires": "2026-12-07T04:01:46Z",
   "note": "Display-only status overlay. Auto-built each NFL Hub data run. Official confirmed statuses override unconfirmed labels. Client hides labels when this file or a row is older than 6 hours.",
   "sources": [
     "early_injury_adjust",
