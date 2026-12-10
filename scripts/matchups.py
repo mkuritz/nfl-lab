@@ -257,6 +257,9 @@ for c,cfg in CAT.items():
     for r in rows: r['parts']=[[k,f(r)] for k,f in comp]
     for i,r in enumerate(rows): r['grade']=GR[min(11,int(i/n*12))]; r['g10']=round(10*(n-1-i)/max(1,n-1),1); r.pop('score')
     out[c]=dict(best=rows,worst=rows[::-1],n=n)
+try:   # reasoning_v2 (display only): plain-language numbers for each row, built from the row's own fields; never blocks the board
+    import matchup_reasoning as _MR; print('reasoning_v2 rows:',_MR.attach(out))
+except Exception as _e: print('reasoning_v2 skipped:',_e)
 json.dump(dict(adj=bool(ADJK),week=nfl['week'],updated=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),cats={c:dict(best=v['best'],n=v['n']) for c,v in out.items()}),open(NL+'/matchups.json','w'),separators=(',',':'))
 for c in out:
     print(c,out[c]['n']);
