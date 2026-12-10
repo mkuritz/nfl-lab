@@ -1,21 +1,81 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script src="https://sportslabshq.com/sl/ds.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b1220">
 <title>NFL Hub · Sports Labs</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="v2.css?v=1029b"><script src="https://sportslabshq.com/sl/sl-sports.js?v=2"></script><script src="hub-1.js?v=6f1f9e7b"></script><script src="https://sportslabshq.com/sl/sl.js?v=13" defer></script>
-<script src="hub-late.js?v=26702ca4" defer></script></head><body><div class="w">
+<script src="hub-late.js?v=26702ca4" defer></script><style>
+/* PPCA-127: Power Index week selector (dark rounded pills, horizontally scrollable on phones) */
+@media(max-width:850px){.two>*,.two .card{min-width:0;max-width:100%}}
+.piw{display:flex;gap:6px;overflow-x:auto;max-width:100%;min-width:0;padding:8px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.piwpill{flex:0 0 auto;background:#111827;border:1px solid #2a3446;color:#cbd5e1;border-radius:999px;padding:6px 12px;min-height:34px;font:800 12px inherit;cursor:pointer;white-space:nowrap}
+.piwpill.on{background:#38d0f022;border-color:#38d0f0;color:#38d0f0}
+.piwpill[disabled]{opacity:.38;cursor:default}
+.pimv{white-space:nowrap;font-size:12px}
+@media(max-width:600px){.piwpill{padding:7px 12px;min-height:38px;font-size:13px}}
+</style>
+</head><body><div class="w">
 <header><a class="logo" href="./">🏈 NFL <b>Hub</b></a><span class="mut sm">Slate, storylines, injuries and trends</span><nav><a href="https://betlab.sportslabshq.com/">Bet Lab</a><a href="https://betlab.sportslabshq.com/sharp.html">Highlighted</a><a href="https://sportslabshq.com/">Sports Labs</a></nav></header>
 <div id="lgs"></div><div class="mut sm" id="upd"></div>
 <div class="card" id="gameday"><h2>🏈 Game Day: winners &amp; top props</h2><div id="nc"><div class="mut">Loading…</div></div></div><div class="card"><h2>⭐ Best takeaways</h2><div id="take"></div></div>
-<div class="card"><h2>🎙️ Sports Analyst · this week's storylines</h2><div class="mut sm" style="margin-bottom:8px">Each game: records, the market line, Power Index ranks, starters on the injury report and the biggest matchup edge. <span id="exupd"></span></div><div class="grid" id="games"></div></div>
-<div class="two"><div class="card"><h2>📊 Power Index</h2><div class="mut sm">One 0–100 rating per team for the 2026 season.</div><div class="wrap" id="tpi"></div><p class="mut sm" style="margin-top:8px">Inputs and weights: offense 40% (passing and rushing yards gained, ranked league-wide), defense 40% (passing and rushing yards allowed, ranked) and schedule strength 20% (average offense + defense rank of opponents faced). Wins, losses and points are not inputs, so a 3-2 team that moves the ball well against tough opponents can rank above a 5-0 team.</p></div>
+<div class="card"><h2>🎙️ Sports Analyst · this week's storylines</h2><div class="mut sm" style="margin-bottom:8px">Each game: records, the market line, Power Index ranks and game edge, starters on the injury report and the biggest matchup edge. <span id="exupd"></span></div><div class="grid" id="games"></div></div>
+<div class="two"><div class="card"><h2>📊 Power Index</h2><div class="mut sm">Sports Labs' own independent 0–100 rating of each team.</div><div class="piw" id="piweeks" role="tablist" aria-label="Power Index by week"></div><div class="mut sm" id="pibasis" style="margin:4px 0 6px"></div><div class="wrap" id="tpi"></div><p class="mut sm" style="margin-top:8px">Inputs and weights: offense 40% (passing and rushing yards gained, ranked league-wide), defense 40% (passing and rushing yards allowed, ranked) and schedule strength 20% (average offense + defense rank of opponents faced). Each week's rating is blended with last season's final Power Index, which counts as 4 games and fades as this season's games add up. Wins, losses and points are not inputs, so a 3-2 team that moves the ball well against tough opponents can rank above a 5-0 team.</p></div>
 <div class="card"><h2>📰 Headlines</h2><div id="news"></div></div></div>
 <div class="card" id="betting-trends" style="scroll-margin-top:70px"><h2>📈 Betting Trends <a href="trends.html" style="font-size:14px;margin-left:8px">Open the full trends page (SU, ATS, O/U, splits, this week's matchups) →</a></h2><div class="mut sm" id="trmeta"></div><div id="trends">Loading…</div></div>
 <div class="card"><h2>🏆 Standings</h2><div id="stand"></div></div>
 <div id="trk-mount"></div>
 <footer>Sports Labs model and public game data. Estimates are labeled. Not betting advice. 21+ only; if you or someone you know has a gambling problem, call 1-800-GAMBLER.<br>NFL Hub · A <a href="https://sportslabshq.com/">Sports Labs</a> Product · © 2026 Sports Labs</footer></div>
 <script>
+/* PPCA-127: Power Index week-by-week browser (frozen start-of-week snapshots from power_index_history.json) */
+(function(){
+ const LASTWK=18;
+ let SEL=null;
+ const mv=r=>{if(r.move==null)return '<span class="mut">—</span>';
+  const up=r.move>0,dn=r.move<0,c=up?"#34d399":dn?"#f87171":"var(--mut)";
+  const arrow=up?"▲":dn?"▼":"–",n=r.move?String(Math.abs(r.move)):"";
+  const dc=r.tpi_change>0?"#34d399":r.tpi_change<0?"#f87171":"var(--mut)";
+  const ch=(r.tpi_change==null||(!r.move&&!r.tpi_change))?"":` <span style="color:${dc}">${r.tpi_change>0?"+":r.tpi_change<0?"−":"±"}${Math.abs(r.tpi_change).toFixed(1)}</span>`;
+  const t=`${up?"Up":dn?"Down":"No change"}${n?" "+n+" spot"+(n=="1"?"":"s"):""} vs the prior week`;
+  return `<span style="color:${c};font-weight:800" title="${t}">${arrow}${n}</span>${ch}`};
+ window.piRender=function(X){
+  const A=X.a||{},H=X.pih||null,wk=(H&&H.weeks)||{},method=(H&&H.active_method)||"preview";
+  const avail=Object.keys(wk).map(Number).sort((a,b)=>a-b);
+  const cwRaw=Number(A.week);
+  // Current week = the live slate week from the analyst file; rolls forward on its own each week.
+  const CW=(cwRaw>=1&&cwRaw<=LASTWK)?cwRaw:(avail.length?Math.min(avail[avail.length-1],LASTWK):null);
+  const past=avail.filter(w=>CW==null||w<CW);
+  if(SEL==null||(SEL!=="cur"&&!wk[SEL]))SEL="cur";
+  const pills=$("piweeks");
+  if(pills){
+   const fut=[];if(CW!=null)for(let w=CW+1;w<=LASTWK;w++)fut.push(w);
+   const btn=(id,label,dis,title)=>`<button type="button" class="piwpill${SEL===id?" on":""}" data-piw="${id}" role="tab" aria-selected="${SEL===id}"${dis?" disabled":""} title="${title}">${label}</button>`;
+   const keepL=pills.scrollLeft;
+   pills.innerHTML=past.map(w=>btn(String(w),"Wk "+w,false,"Start of Week "+w)).join("")
+    +btn("cur",CW!=null?"Wk "+CW:"Current",false,CW!=null?"Week "+CW+" (this week): current Power Index, updated as games are played":"Current Power Index")
+    +fut.map(w=>btn("f"+w,"Wk "+w,true,"Opens when Week "+w+" starts")).join("");
+   pills.querySelectorAll("button[data-piw]:not([disabled])").forEach(b=>b.onclick=()=>{SEL=b.dataset.piw;piRender(X)});
+   pills.scrollLeft=keepL;
+  }
+  let rows,basis,showRec=false;
+  if(SEL==="cur"){
+   rows=(A.tpi||[]).map(r=>Object.assign({},r));showRec=true;
+   // movement vs the start of the previous week (or the latest frozen week before this one)
+   const pw=CW!=null?(wk[String(CW-1)]?CW-1:(past.length?past[past.length-1]:null)):(avail.length?avail[avail.length-1]:null);
+   if(pw!=null&&wk[String(pw)]){const p={};(wk[String(pw)][method]||[]).forEach(r=>p[r.team]=r);
+    rows.forEach(r=>{if(p[r.team]){r.move=p[r.team].rank-r.rank;r.tpi_change=Math.round((r.tpi-p[r.team].tpi)*10)/10}});}
+   basis=(CW!=null?`Week ${CW} (this week): current Power Index, updated as games are played.`:"Current Power Index.")+(pw!=null&&wk[String(pw)]?` Movement is vs the start of Week ${pw}.`:"");
+  }else{
+   const e=wk[SEL];rows=(e[method]||[]).slice();
+   basis=`${e.basis||("Start of Week "+SEL)}. Frozen; never recomputed with later results.`+(SEL==="2"?" No prior week to compare movement.":"");
+  }
+  const basisEl=$("pibasis");if(basisEl)basisEl.textContent=basis;
+  // keep the selected week (the current week on load) in view when the pill row scrolls sideways on narrow screens
+  if(pills){const ctr=()=>{const on=pills.querySelector(".piwpill.on");if(on&&pills.scrollWidth>pills.clientWidth){const pr=pills.getBoundingClientRect(),br=on.getBoundingClientRect();pills.scrollLeft+=br.left-pr.left-(pr.width-br.width)/2;}};ctr();requestAnimationFrame(ctr);setTimeout(ctr,300)}
+  $("tpi").innerHTML=rows.length?`<table><tr><th>#</th><th>Team</th><th>Rating</th><th title="Rank spots and rating points vs the prior week">Move</th>${showRec?"<th>W-L</th><th>PF/g</th><th>PA/g</th>":""}</tr>${rows.slice().sort((a,b)=>a.rank-b.rank).map(r=>`<tr><td>${r.rank}</td><td>${r.team}</td><td>${r.tpi}</td><td class="pimv">${mv(r)}</td>${showRec?`<td>${r.w}-${r.l}</td><td>${r.pf_g}</td><td>${r.pa_g}</td>`:""}</tr>`).join("")}</table>`:'<div class="mut">Unavailable.</div>';
+ };
+})();
+</script>
+<script>
 if(location.hash=="#betting-trends")location.replace("trends.html");
 window.HUB={short:"NFL",recSport:["nfl"],leagues:[["nfl","NFL"]],
 cols:[["overall","W-L"],["winPercent","Pct"],["pointsFor","PF"],["pointsAgainst","PA"],["pointDifferential","Diff"],["streak","Strk"],["playoffSeed","Seed"]],
-loadExtra:async()=>{const [a,t,dvp,tv2]=await Promise.all([j(BL+"data/analyst_nfl.json",{}),j("data/trends.json",null),j("data/nfl_dvp.json",null),j("data/teams_v2.json",null)]);return {a,t,dvp,tv2}},
+loadExtra:async()=>{const [a,pih,t,dvp,tv2]=await Promise.all([j(BL+"data/analyst_nfl.json",{}),j(BL+"data/power_index_history.json",null),j("data/trends.json",null),j("data/nfl_dvp.json",null),j("data/teams_v2.json",null)]);return {a,pih,t,dvp,tv2}},
 gameViz:(g,X)=>{
  const DV=(X.dvp||{}).teams||{},TV=X.tv2||{},U=TV.units||{},OL={};
  (TV.ol||[]).forEach(x=>OL[x.t]=x);
@@ -43,7 +103,13 @@ gameViz:(g,X)=>{
 },
 extra:(g,X)=>{const A=X.a||{},o=[],rk={};(A.tpi||[]).forEach(r=>rk[r.team]=r);const al=x=>({WSH:"WAS",LAR:"LA"}[x]||x);
  const ra=rk[g.away.abbr]||rk[al(g.away.abbr)],rh=rk[g.home.abbr]||rk[al(g.home.abbr)];
- if(ra&&rh)o.push(`Power Index: ${g.away.abbr} #${ra.rank} vs ${g.home.abbr} #${rh.rank}${Math.abs(ra.rank-rh.rank)>=12?" — a lopsided matchup on paper":""}.`);
+ if(ra&&rh){const gc=(A.tpi_games||[]).find(x=>x.away==g.away.abbr&&x.home==g.home.abbr)||(A.tpi_games||[]).find(x=>x.away==al(g.away.abbr)&&x.home==al(g.home.abbr));
+  let edge="";
+  if(gc&&gc.home_margin!=null){const m=gc.home_margin,fav=m>0?g.home.abbr:g.away.abbr;
+   const bits=[gc.neutral?"neutral site":"home field +"+gc.home_edge];
+   if(gc.rest_adj)bits.push(`rest ${gc.rest_adj>0?"+":"−"}${Math.abs(gc.rest_adj).toFixed(1)} (${gc.away} ${gc.away_rest}d / ${gc.home} ${gc.home_rest}d)`);
+   edge=m==0?" Power Index edge: even.":` Power Index edge: ${fav} by ${Math.abs(m).toFixed(1)} pts, including ${bits.join(" and ")}.`;}
+  o.push(`Power Index: ${g.away.abbr} #${ra.rank} vs ${g.home.abbr} #${rh.rank}${Math.abs(ra.rank-rh.rank)>=12?" — a lopsided matchup on paper":""}.${edge}`);}
  const KO=(g.state&&g.state!="pre")||(g.date&&new Date(g.date)<=Date.now());if(KO)o.push(`<span class="mut">Injury, cascade and matchup notes are pregame only and are hidden once the game kicks off.</span>`);
  if(!KO)[g.away.abbr,g.home.abbr].forEach(t=>{const FI=window.NFLINJ&&NFLINJ.d,I=((A.injuries||{})[t]||[]).map(p=>{const f=FI&&NFLINJ.get(null,p.name);return f?{...p,status:/Injured Reserve/i.test(f.st)?"IR":f.st}:p}).filter(p=>p.starter&&/Out|Doubtful|Questionable|IR|Suspen/.test(p.status||""));
  if(FI){const N=NFLINJ.notes(t).filter(x=>!I.some(p=>x.startsWith(esc(p.name)+" (")&&/IR|Out/.test(p.status)));if(N.length)o.push(`<b class="injn">${t} latest injury report</b> (checked ${et(FI.updated)}): ${N.join("; ")}.`)}if(I.length)o.push(`<b>${t} injuries:</b> ${I.slice(0,4).map(p=>`${esc(p.name)} (${esc(p.pos)}, ${esc(p.status)})`).join(", ")}${I.length>4?` +${I.length-4} more`:""}.`);const C=(A.inj_by_team||[]).find(x=>x.team==t);if(C&&C.top){const c=C.top,a=(c.affected||[]).slice(0,2);o.push(`<b>${t} cascade:</b> ${esc(c.player)} (${esc(c.status)}) → ${a.map(x=>`${esc(x.player)} ${x.d_ca?(x.d_ca>0?"+":"")+x.d_ca+" car":""}${x.d_tg?" "+(x.d_tg>0?"+":"")+x.d_tg+" tgt":""}`).join(", ")||"no teammate shift"}/g.`)}});
@@ -61,7 +127,7 @@ extra:(g,X)=>{const A=X.a||{},o=[],rk={};(A.tpi||[]).forEach(r=>rk[r.team]=r);co
  if(pills.length)o.push(`<div class="fn-strip">${pills.slice(0,2).join("")}</div>`);
  return o},
 renderExtra:X=>{const A=X.a||{};$("exupd").textContent=A.updated?`Injuries & Power Index updated ${ago(A.updated)}.`:"";
- $("tpi").innerHTML=(A.tpi||[]).length?`<table><tr><th>#</th><th>Team</th><th>Rating</th><th>W-L</th><th>PF/g</th><th>PA/g</th></tr>${A.tpi.map(r=>`<tr><td>${r.rank}</td><td>${r.team}</td><td>${r.tpi}</td><td>${r.w}-${r.l}</td><td>${r.pf_g}</td><td>${r.pa_g}</td></tr>`).join("")}</table>`:'<div class="mut">Unavailable.</div>';
+ piRender(X);
  const T=X.t;if(!T){$("trends").innerHTML='<div class="mut">Trends are building; check back after the next data refresh.</div>';return}
  $("trmeta").innerHTML=`From public play-by-play scoring. Seasons: ${T.seasons.join(", ")} (regular season + playoffs). Updated ${ago(T.updated)}. Choose a season:`;
  const ss=T.seasons.slice().reverse();let cur=ss[0];

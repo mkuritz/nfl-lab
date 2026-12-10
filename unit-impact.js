@@ -89,7 +89,7 @@ function method(){
    F.rush_yds?n('tr',{},n('td',{},'Rushing yards'),n('td',{},'+0.10 rush EPA/play ≈ '+(F.rush_yds.k_off*0.1).toFixed(0)+' yds'),n('td',{},F.rush_yds.n),n('td',{},(F.rush_yds.r2*100).toFixed(0)+'%')):null,
    F.sacks?n('tr',{},n('td',{},'Sacks taken'),n('td',{},'+1 pt sack rate ≈ '+(F.sacks.k_off*0.01).toFixed(2)+' sacks'),n('td',{},F.sacks.n),n('td',{},(F.sacks.r2*100).toFixed(0)+'%')):null,
    F.points?n('tr',{},n('td',{},'Points'),n('td',{},'+1 EPA/game edge ≈ '+F.points.k_off.toFixed(2)+' pts (defense: '+F.points.k_def.toFixed(2)+')'),n('td',{},F.points.n),n('td',{},(F.points.r2*100).toFixed(0)+'%')):null))),
-  text('Single games are noisy, so the explained share is small by nature; the slopes are still statistically meaningful. Points use the Hub power rating’s own unit, EPA per game. Snapshot through week '+U.through_week+'; rebuilt in the daily Hub refresh.','mut sm'));
+  text('Single games are noisy, so the explained share is small by nature; the slopes are still statistically meaningful. Points use the Market Rating’s own unit, EPA per game. Snapshot through week '+U.through_week+'; rebuilt in the daily Hub refresh.','mut sm'));
 }
 function paint(){
  const teams=Object.keys(U.teams).sort(),A=st.a,B=st.b;
