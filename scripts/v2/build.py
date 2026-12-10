@@ -74,7 +74,9 @@ for r in props:
   if r.get('open') is not None and r['open']!=line:
     ins.append({'h':'Line moved '+('up' if line>r['open'] else 'down'),'t':f"The line opened at {r['open']} and now sits at {line}.",'tone':'up' if line>r['open'] else 'down'})
   for i in (r.get('inj') or [])[:2]:
-    if i['status'] in ('Out','Injured Reserve','Doubtful'): ins.append({'h':f"{i['name']} {i['status'].lower()}",'t':f"Teammate {i['name']} ({i['pos']}) is listed {i['status']}, which frees up {i['pos']} usage on {r['team']}.",'tone':'up'})
+    if i.get('status') in ('Out','Injured Reserve','Doubtful') and i.get('name'):
+      ip=i.get('pos')
+      ins.append({'h':f"{i['name']} {i['status'].lower()}",'t':(f"Teammate {i['name']} ({ip}) is listed {i['status']}, which frees up {ip} usage on {r['team']}." if ip else f"Teammate {i['name']} is listed {i['status']}, which frees up usage on {r['team']}."),'tone':'up'})
   if rz>=3 and r['market']=='Anytime TD': ins.append({'h':f"{rz} red-zone opportunities",'t':f"He has {rz} red-zone opportunities across {len(s26)} games this season.",'tone':'up'})
   a=atd.get(r['aid'])
   if a and r['market']=='Anytime TD' and a.get('itt'):
