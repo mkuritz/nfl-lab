@@ -2,6 +2,7 @@
 (function(){
 var LOCAL=/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
 var SRC=LOCAL?"./preview-data/nfl_first_td.json":"https://betlab.sportslabshq.com/data/nfl_first_td.json";
+var HSRC=LOCAL?"./preview-data/nfl_first_td_history.json":"https://betlab.sportslabshq.com/data/nfl_first_td_history.json";
 var css=`.ftd{--ftd-acc:#53e3a6;--ftd-acc2:#3fa9ff;--ftd-gold:#ffc857;--ftd-line:#ffffff14;--ftd-mut:#8b97b0;font-size:13.5px}
 .ftd .ftd-card{background:#121826;border:1px solid #243049;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px}
 .ftd h2{margin:0 0 4px;font-size:18px}.ftd h3{margin:0 0 6px;font-size:14px}.ftd .m{color:var(--ftd-mut);font-size:12px}
@@ -34,7 +35,13 @@ var css=`.ftd{--ftd-acc:#53e3a6;--ftd-acc2:#3fa9ff;--ftd-gold:#ffc857;--ftd-line
 .ftd .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}.ftd .sc{border:1px solid var(--ftd-line);border-radius:12px;padding:8px 10px;background:#ffffff05}
 .ftd .sc h4{margin:0 0 4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#9aa4c7}.ftd .sc div{font-size:12px;line-height:1.55;color:#c9d1e3}.ftd .sc b{color:#fff}
 .ftd .rs{margin-top:8px;font-size:12px;color:#aab4cc}.ftd .rs li{margin:2px 0}
-@media(max-width:640px){.ftd .games{display:grid;grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding-bottom:4px}.ftd .gm{scroll-snap-align:start}.ftd .row{grid-template-columns:1fr 1fr}.ftd .row>span:first-child{grid-column:1/-1}.ftd .pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.ftd .hm{display:none}}`;
+@media(max-width:640px){.ftd .games{display:grid;grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding-bottom:4px}.ftd .gm{scroll-snap-align:start}.ftd .row{grid-template-columns:1fr 1fr}.ftd .row>span:first-child{grid-column:1/-1}.ftd .pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.ftd .hm{display:none}}
+.ftd .wkbar{margin:4px 0 8px}.ftd .pill.sm{padding:3px 10px;font-size:11.5px}
+.ftd .wsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0 8px}
+.ftd .ws{border:1px solid var(--ftd-line);border-radius:12px;padding:8px 10px;background:#ffffff05;display:flex;flex-direction:column;gap:1px}.ftd .ws b{font-size:18px}.ftd .ws .pos{color:#53e3a6}.ftd .ws .neg{color:#ff8f98}
+.ftd .std{margin-top:10px;padding:8px 10px;border:1px dashed #ffffff22;border-radius:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ftd table.wkt td,.ftd table.wkt th{text-align:center}.ftd table.wkt td:first-child,.ftd table.wkt th:first-child{text-align:left}.ftd table.wkt tr.tot td{border-top:1px solid #ffffff33}
+.ftd .wk{font-size:10px;border:1px solid #ffffff22;border-radius:999px;padding:0 6px}`;
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var am=function(p){return p==null?"—":(p>0?"+"+p:""+p)},pc=function(x,d){return x==null?"—":(x*100).toFixed(d==null?1:d)+"%"};
@@ -63,16 +70,56 @@ function gameCard(g,on){var t=Object.keys(g.team_first||{});var a=g.matchup.spli
 function row(r,sc,d){return '<div class="row"><span><span class="tb '+r.tier+'">'+(r.tier=="Hold"?"⏳ HOLD":r.tier.toUpperCase())+'</span><b>'+E(r.player)+'</b> <span class="m">'+E(r.team)+' '+E(r.pos)+' · '+E(r.matchup)+' · '+tm(r.time)+'</span></span>'+
  '<span><b>'+pc(r.pf)+'</b> <span class="m">first TD chance</span><div class="viz"><i style="width:'+Math.min(100,r.pf/0.2*100)+'%"></i>'+(r.nv==null?"":'<u style="left:'+Math.min(97,Math.max(2,r.nv/0.2*100))+'%" title="No-vig '+pc(r.nv)+'"></u>')+'</div><span class="m">fair '+am(r.fair)+(r.nv==null?"":' · no-vig '+pc(r.nv))+(r.ev==null?"":' · EV '+(r.ev>=0?"+":"")+(r.ev*100).toFixed(0)+'%')+'</span></span>'+
  '<span>'+(r.price==null?'<span class="m">No price yet</span>':'<span class="px">'+am(r.price)+'</span> <span class="m">'+E(r.book)+'</span>')+'</span><span class="why">'+E(r.why)+'</span>'+mini(r,sc)+'<details class="dt"><summary>Stats &amp; reasons ▾</summary>'+detail(r,sc,d)+'</details></div>'}
+function wkStats(picks){var R={W:0,L:0,V:0,P:0,units:0,by_tier:{}};picks.forEach(function(p){var k=(p.res=="W"||p.res=="L"||p.res=="V")?p.res:"P";R[k]++;R.units+=(p.units||0);var b=R.by_tier[p.tier]=R.by_tier[p.tier]||{W:0,L:0,V:0,P:0};b[k]++});R.units=Math.round(R.units*100)/100;R.accuracy=(R.W+R.L)?R.W/(R.W+R.L):null;return R}
+function wkList(d){var H=d.results_history;if(!H||!H.weeks)return null;var M={};
+ Object.keys(H.weeks).forEach(function(k){var w=H.weeks[k];M[k]={key:k,season:w.season,week:w.week,picks:(w.picks||[]).slice()}});
+ (H.upcoming||[]).forEach(function(u){var k=u.season+"-w"+(u.week<10?"0":"")+u.week;M[k]=M[k]||{key:k,season:u.season,week:u.week,picks:[]};
+  var id=u.game+"|"+u.aid;if(!M[k].picks.some(function(p){return (p.game+"|"+p.aid)==id}))M[k].picks.push(u)});
+ var L=Object.keys(M).map(function(k){var w=M[k];w.picks.sort(function(a,b){return a.time<b.time?1:a.time>b.time?-1:(b.pf||0)-(a.pf||0)});w.stats=wkStats(w.picks);return w});
+ L.sort(function(a,b){return (b.season-a.season)||(b.week-a.week)});return L.length?L:null}
+function resTable(rows){return rows&&rows.length?'<div style="overflow:auto;margin-top:8px"><table><tr><th>Player</th><th class="hm">Game</th><th>Tier</th><th>Price</th><th>Result</th><th class="hm">First TD</th></tr>'+rows.map(function(e){return '<tr><td><b>'+E(e.player)+'</b> <span class="m">'+E(e.team)+'</span></td><td class="hm m">'+E(e.matchup)+(e.wkLabel?' · <span class="wk">'+E(e.wkLabel)+'</span>':"")+'</td><td>'+E(e.tier)+'</td><td>'+am(e.price)+'</td><td><span class="tag '+(e.res||"")+'">'+(e.res||"Pending")+'</span></td><td class="hm m">'+E(e.first||"")+'</td></tr>'}).join("")+'</table></div>':'<div class="m" style="margin-top:8px">No graded picks yet. The first slate is graded once its games are final.</div>'}
+function tierChips(bt){bt=bt||{};return Object.keys(bt).map(function(t){var x=bt[t];return '<span class="cnt">'+E(t)+': '+x.W+'-'+x.L+(x.V?' · '+x.V+' void':'')+(x.P?' · '+x.P+' pending':'')+'</span> '}).join("")}
+function accTxt(a){return a==null?"—":(a*100).toFixed(1)+"%"}
+function unitsTxt(u){return u==null?"":(u>=0?"+":"")+u.toFixed(2).replace(/\.00$/,"")+"u"}
+function statCards(S,label){return '<div class="wsum"><div class="ws"><span class="m">'+E(label)+'</span><b>'+S.W+'-'+S.L+(S.V?'-'+S.V:'')+'</b><span class="m">won-lost'+(S.V?'-void':'')+'</span></div>'+
+ '<div class="ws"><span class="m">Accuracy</span><b>'+accTxt(S.accuracy)+'</b><span class="m">'+S.W+' of '+(S.W+S.L)+' decided</span></div>'+
+ '<div class="ws"><span class="m">Units</span><b class="'+(S.units>0?"pos":S.units<0?"neg":"")+'">'+unitsTxt(S.units)+'</b><span class="m">1 unit per pick</span></div>'+
+ (S.P?'<div class="ws"><span class="m">Pending</span><b>'+S.P+'</b><span class="m">awaiting final</span></div>':'')+'</div>'}
 function results(d){var R=d.results||{W:0,L:0,V:0,P:0,recent:[],by_tier:{}},B=d.backtest;
  var cnt=function(k,l){return '<span class="cnt '+k+'">'+l+' '+(R[k]||0)+'</span>'};
- var h='<details class="res"><summary>📊 Results & accuracy '+cnt("W","Won")+cnt("L","Lost")+cnt("V","Void")+cnt("P","Pending")+(R.units!=null?'<span class="cnt">'+(R.units>=0?"+":"")+R.units+'u</span>':'')+'</summary><div class="rb">';
+ var h='<details class="res"'+(RS.open?' open':'')+'><summary>📊 Results & accuracy '+cnt("W","Won")+cnt("L","Lost")+cnt("V","Void")+cnt("P","Pending")+(R.units!=null?'<span class="cnt">'+(R.units>=0?"+":"")+R.units+'u</span>':'')+'</summary><div class="rb">';
  h+='<div class="m" style="margin-bottom:8px">Graded from the play-by-play: the first touchdown of the game, by its scorer. A player who never appears in the box score is a Void. Rows lock at kickoff; Value and Lean only, 1 unit each.</div>';
- var bt=R.by_tier||{};h+=Object.keys(bt).map(function(t){var x=bt[t];return '<span class="cnt">'+E(t)+': '+x.W+'-'+x.L+(x.V?' · '+x.V+' void':'')+(x.P?' · '+x.P+' pending':'')+'</span> '}).join("");
- h+=R.recent&&R.recent.length?'<div style="overflow:auto;margin-top:8px"><table><tr><th>Player</th><th class="hm">Game</th><th>Tier</th><th>Price</th><th>Result</th><th class="hm">First TD</th></tr>'+R.recent.map(function(e){return '<tr><td><b>'+E(e.player)+'</b> <span class="m">'+E(e.team)+'</span></td><td class="hm m">'+E(e.matchup)+'</td><td>'+E(e.tier)+'</td><td>'+am(e.price)+'</td><td><span class="tag '+(e.res||"")+'">'+(e.res||"Pending")+'</span></td><td class="hm m">'+E(e.first||"")+'</td></tr>'}).join("")+'</table></div>':'<div class="m" style="margin-top:8px">No graded picks yet. The first slate is graded once its games are final.</div>';
+ var WL=wkList(d);
+ if(WL){
+  var graded=WL.filter(function(w){return w.stats.W+w.stats.L+w.stats.V>0});
+  var latest=(graded[0]||WL[0]).key;
+  var sel=RS.wk&&(RS.wk=="season"||WL.some(function(w){return w.key==RS.wk}))?RS.wk:latest;
+  var lab=function(w,i){return i==0?"This week · Wk "+w.week:i==1?"Last week · Wk "+w.week:"Week "+w.week};
+  h+='<div class="pills wkbar" role="tablist" aria-label="Results by week"><span class="m">Week</span>'+WL.map(function(w,i){return '<button class="pill'+(sel==w.key?' on':'')+'" data-wk="'+E(w.key)+'">'+E(lab(w,i))+'</button>'}).join("")+'<button class="pill'+(sel=="season"?' on':'')+'" data-wk="season">Season to date</button></div>';
+  if(sel=="season"){
+   var all=[];WL.forEach(function(w){w.picks.forEach(function(p){all.push(Object.assign({wkLabel:"Wk "+w.week},p))})});
+   var SS=wkStats(all);
+   h+=statCards(SS,"Season to date")+tierChips(SS.by_tier);
+   h+='<div style="overflow:auto;margin-top:8px"><table class="wkt"><tr><th>Week</th><th>Won</th><th>Lost</th><th>Void</th><th>Accuracy</th><th>Units</th></tr>'+WL.slice().reverse().map(function(w){var s=w.stats;return '<tr><td><button class="pill sm" data-wk="'+E(w.key)+'">Week '+w.week+'</button></td><td>'+s.W+'</td><td>'+s.L+'</td><td>'+s.V+'</td><td>'+accTxt(s.accuracy)+'</td><td>'+unitsTxt(s.units)+'</td></tr>'}).join("")+'<tr class="tot"><td><b>Season</b></td><td><b>'+SS.W+'</b></td><td><b>'+SS.L+'</b></td><td><b>'+SS.V+'</b></td><td><b>'+accTxt(SS.accuracy)+'</b></td><td><b>'+unitsTxt(SS.units)+'</b></td></tr></table></div>';
+   h+=resTable(all);
+  }else{
+   var w=WL.filter(function(x){return x.key==sel})[0],s=w.stats;
+   h+=statCards(s,"Week "+w.week)+tierChips(s.by_tier);
+   h+=resTable(w.picks);
+   var SD=wkStats([].concat.apply([],WL.map(function(x){return x.picks})));
+   h+='<div class="std"><span class="m">Season to date</span> <b>'+SD.W+'-'+SD.L+(SD.V?'-'+SD.V:'')+'</b> <span class="m">· accuracy '+accTxt(SD.accuracy)+' · '+unitsTxt(SD.units)+' · '+WL.length+' week'+(WL.length==1?"":"s")+' saved</span> <button class="pill sm" data-wk="season">See season →</button></div>';
+  }
+ }else{
+  h+=tierChips(R.by_tier);
+  h+=R.recent&&R.recent.length?resTable(R.recent):'<div class="m" style="margin-top:8px">No graded picks yet. The first slate is graded once its games are final.</div>';
+ }
  if(B){h+='<h3 style="margin-top:14px">Backtest (chances, not profit)</h3><div class="m">'+E(B.note)+' '+B.games+' games, '+B.players+' listed players: '+B.first_td_by_listed+' first TDs vs '+B.expected+' expected.</div><div style="overflow:auto"><table><tr><th>Our chance</th><th>Players</th><th>Avg predicted</th><th>Actual</th></tr>'+(B.bins||[]).map(function(b){return '<tr><td>'+E(b.band)+'</td><td>'+b.n+'</td><td>'+pc(b.pred)+'</td><td>'+pc(b.hit)+' <span class="m">('+b.w+')</span></td></tr>'}).join("")+'</table></div>'}
  return h+'</div></details>'}
+var RS={wk:null,open:false};   // PPCA-128: selected results week + open state of the results section
 function mount(el,o){o=o||{};el.classList.add("ftd");el.innerHTML='<div class="m">Loading…</div>';
- (window.__ftdP=window.__ftdP||fetch(SRC+"?t="+Date.now()).then(function(r){return r.json()})).then(function(d){
+ (window.__ftdP=window.__ftdP||fetch(SRC+"?t="+Date.now()).then(function(r){return r.json()}).then(function(d){
+   if(d&&d.results_history&&d.results_history.weeks)return d;
+   return fetch(HSRC+"?t="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(h){if(h&&h.weeks)d.results_history=h;return d}).catch(function(){return d})})).then(function(d){
   var S={tier:"",game:"",team:"",pos:"",sort:"pf",n:25,scope:"s"},R=d.rows||[];
   var teams=[...new Set(R.map(function(r){return r.team}))].sort();
   function draw(){var L=R.filter(function(r){return (!S.tier||r.tier==S.tier)&&(!S.game||r.game==S.game)&&(!S.team||r.team==S.team)&&(!S.pos||r.pos==S.pos)});
@@ -90,7 +137,8 @@ function mount(el,o){o=o||{};el.classList.add("ftd");el.innerHTML='<div class="m
    (o.link?'<div style="margin-top:10px"><a class="pill" href="'+o.link+'" style="text-decoration:none;display:inline-block">Open the full First TD board →</a></div>':'')+
    (o.compact?'':'<div class="m" style="margin-top:10px">'+E(d.method)+'</div>')+'</div>'+(o.compact?'':results(d));
   }
-  el.addEventListener("click",function(e){var b=e.target.closest("[data-k]"),g=e.target.closest(".gm");if(e.target.closest("[data-more]")){S.n+=25;draw()}else if(b){S[b.dataset.k]=b.dataset.v;S.n=25;draw()}else if(g){S.game=S.game==g.dataset.g?"":g.dataset.g;draw()}});
+  el.addEventListener("click",function(e){var b=e.target.closest("[data-k]"),g=e.target.closest(".gm"),w=e.target.closest("[data-wk]");if(w){RS.wk=w.dataset.wk;RS.open=true;draw();return}if(e.target.closest("[data-more]")){S.n+=25;draw()}else if(b){S[b.dataset.k]=b.dataset.v;S.n=25;draw()}else if(g){S.game=S.game==g.dataset.g?"":g.dataset.g;draw()}});
+  el.addEventListener("toggle",function(e){var t=e.target;if(t&&t.matches&&t.matches("details.res"))RS.open=t.open},true);
   el.addEventListener("change",function(e){var s=e.target.closest("[data-sel]");if(s){S[s.dataset.sel]=s.value;draw()}});
   draw()}).catch(function(){el.innerHTML='<div class="m">First TD board unavailable.</div>'})}
 window.SLFirstTD={mount:mount};
