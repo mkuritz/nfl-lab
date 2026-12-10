@@ -11,6 +11,7 @@ const css=`
 .sl-tail-btn:hover{background:#53e3a6;color:#052010;border-color:#53e3a6}
 .sl-bl-btn{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.4);color:#38bdf8;border-radius:7px;padding:3px 8px;font:700 11px/1.25 system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-decoration:none;transition:.12s}
 .sl-bl-btn:hover{background:#38bdf8;color:#061826;border-color:#38bdf8}
+.sl-bl-btn.on{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.55);color:#4ade80}
 `;
 if(!document.getElementById("sl-tailcard-css")){
  const st=document.createElement("style");st.id="sl-tailcard-css";st.textContent=css;document.head.appendChild(st);
