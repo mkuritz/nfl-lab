@@ -7,11 +7,13 @@
  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
  var dl=function(k){var p=k.split("-");return MON[+p[1]-1]+" "+(+p[2])};
  var ET=function(t){return new Date(t).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"2-digit"})+" ET"};
+ var AT=function(t){return"Added "+new Date(t).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET"};
+ var ADD=function(t){return t?' <span class="trk-t" style="background:#3fa9ff1f;color:#8fc9ff;border:1px solid #3fa9ff55;border-radius:999px;padding:1px 8px;white-space:nowrap" title="First time this was shown; it stays as shown">'+esc(AT(t))+"</span>":""};
  var blank=function(){return{w:0,l:0,p:0,n:0,u:0,np:0}};
  function add(a,x){if(!x||!x.res)return;a.n++;if(x.res==="win")a.w++;else if(x.res==="loss")a.l++;else a.p++;if(x.u!=null&&x.res!=="void"){a.u=Math.round((a.u+x.u)*1e4)/1e4;a.np++}}
  /* rows: {cat:"games"|"props", g:game, x:pick} */
  function rowsOf(games,cat){var o=[];games.forEach(function(g){if(g.final==null)return;
-  if(cat==="games"){if(g.pick&&g.pick.res)o.push({g:g,x:g.pick,t:g.pick.tier||"Pass",kind:g.pick.type})}
+  if(cat==="games"){if(g.pick&&g.pick.res)o.push({g:g,x:g.pick,t:g.pick.tier||"Pass",kind:g.pick.type});(g.pick_extra||[]).forEach(function(e){if(e.res)o.push({g:g,x:e,t:e.tier||"Pass",kind:e.type,extra:true})})}
   else g.props.forEach(function(p){if(p.res)o.push({g:g,x:p,t:p.tier||"Pass",kind:"prop"})})});return o}
  function tally(rows){var a=blank();rows.forEach(function(r){add(a,r.x)});return a}
  function rec(a){return a.w+"-"+a.l+(a.p?"-"+a.p:"")}
@@ -26,12 +28,12 @@
   var line=p.type==="spread"?"Spread":"Moneyline";
   var cover=p.type==="spread"?(function(){var m=p.margin+p.line;return p.res==="push"?"Push on the number":(m>0?"Covered by ":"Missed by ")+Math.abs(m)+(Math.abs(m)===1?" pt":" pts")})():(p.margin>0?"Won outright":p.margin<0?"Lost outright":"Tied");
   return '<div class="trk-row"><div class="trk-mt"><b>'+esc(g.away)+' @ '+esc(g.home)+'</b><span class="mut"> \u00b7 Final '+f.away+'\u2013'+f.home+'</span><div class="mut sm">'+ET(g.kick)+(g.market?' \u00b7 market '+esc(g.market):'')+'</div></div>'+
-   '<div class="trk-pk"><b>'+esc(p.label)+'</b>'+(p.price!=null?' <span class="mut">('+am(p.price)+')</span>':' <span class="mut">(no posted price)</span>')+'<div class="sm mut">'+line+' \u00b7 '+cover+'</div><div class="trk-tg">'+tierChip(p.tier)+star(p.conf)+'</div></div>'+
+   '<div class="trk-pk"><b>'+esc(p.label)+'</b>'+(p.price!=null?' <span class="mut">('+am(p.price)+')</span>':' <span class="mut">(no posted price)</span>')+'<div class="sm mut">'+line+' \u00b7 '+cover+'</div><div class="trk-tg">'+tierChip(p.tier)+star(p.conf)+(r.extra?ADD(p.at):"")+'</div></div>'+
    '<div class="trk-rs">'+mark(p.res)+(p.u!=null?'<span class="trk-u '+(p.u>=0?"up":"dn")+'">'+f2(p.u)+'</span>':'')+'</div></div>'}
  function propRow(r){var g=r.g,p=r.x,f=g.final;
   var mk=p.market==="Anytime TD"?"Anytime TD":esc(p.market)+" o"+p.line;
   return '<div class="trk-row"><div class="trk-mt"><b>'+esc(p.player)+'</b> <span class="mut">'+esc(p.team)+' '+esc(p.pos)+'</span><div class="mut sm">'+esc(g.away)+' @ '+esc(g.home)+' \u00b7 Final '+f.away+'\u2013'+f.home+'</div></div>'+
-   '<div class="trk-pk"><b>'+mk+'</b>'+(p.price!=null?' <span class="mut">('+am(p.price)+')</span>':'')+'<div class="sm mut">'+(p.res==="void"?"No box-score line (void)":"Actual "+(p.actual!=null?+(+p.actual).toFixed(1):"\u2014"))+'</div><div class="trk-tg">'+tierChip(p.tier)+star(p.conf)+'</div></div>'+
+   '<div class="trk-pk"><b>'+mk+'</b>'+(p.price!=null?' <span class="mut">('+am(p.price)+')</span>':'')+'<div class="sm mut">'+(p.res==="void"?"No box-score line (void)":"Actual "+(p.actual!=null?+(+p.actual).toFixed(1):"\u2014"))+'</div><div class="trk-tg">'+tierChip(p.tier)+star(p.conf)+(p.at&&g.pick&&g.pick.at&&p.at>g.pick.at?ADD(p.at):"")+'</div></div>'+
    '<div class="trk-rs">'+mark(p.res)+(p.u!=null?'<span class="trk-u '+(p.u>=0?"up":"dn")+'">'+f2(p.u)+'</span>':'')+'</div></div>'}
  function filt(rows,F){return rows.filter(function(r){if(F.tier!=="all"&&r.t!==F.tier)return false;if(F.main&&!r.x.conf)return false;return true})}
  function tierSplit(rows,key){var by={};rows.forEach(function(r){var k=key(r);if(!k)return;(by[k]=by[k]||[]).push(r)});
