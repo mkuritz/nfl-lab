@@ -1,4 +1,5 @@
-:root{--bg:#070d1a;--panel:#0e172b;--panel2:#13203a;--line:#1e2c4a;--txt:#eef2fa;--mut:#8592ad;--acc:#38d0f0;--acc2:#8ee04a;--bad:#ff5d6c;--warn:#f5b83d;--r:14px}
+/* Preview 1222: native dropdowns, date pickers, inputs and scrollbars follow the dark theme instead of browser-default light. */
+:root{color-scheme:dark;--bg:#070d1a;--panel:#0e172b;--panel2:#13203a;--line:#1e2c4a;--txt:#eef2fa;--mut:#8592ad;--acc:#38d0f0;--acc2:#8ee04a;--bad:#ff5d6c;--warn:#f5b83d;--r:14px}
 body{background:radial-gradient(1200px 500px at 50% -200px,#12234a 0,var(--bg) 60%) fixed;font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
 .card{background:linear-gradient(180deg,#101a31,#0d1629);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 #ffffff08 inset,0 8px 24px #0006}
 h2{font-size:17px;font-weight:800;letter-spacing:-.01em}h3{text-transform:uppercase;letter-spacing:.06em;font-size:11px}
