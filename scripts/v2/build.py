@@ -87,7 +87,9 @@ for r in props:
    'market':r['market'],'line':line,'open':r.get('open'),'prob':prob,'src':src,'fair':fair,'nb':nb,'best':best,'bbook':bbook,'edge':edge,
    'grade':grade(ratio),'ratio':ratio and round(ratio,3),'dvr':srk,'hit':[hit,n],'avg':avg,'vals':vals,'avgs':avgs,
    'ts':[round(t,3) for t in ts[:8]],'snap':sn[:8],'ins':ins[:6],'hl':bool(edge is not None and edge>=.03) or bool(prob and prob>=.6 and n>=5 and hit/n>=.6),
-   'wx':{'dome':wx.get('dome'),'temp':wx.get('temp'),'wind':wx.get('wind'),'pop':wx.get('pop')},'gs':r.get('gs')})
+   'wx':dict({'dome':wx.get('dome'),'temp':wx.get('temp'),'wind':wx.get('wind'),'pop':wx.get('pop')},
+             **{k:wx[k] for k in ('gust','snow','precip_type','roof_state','rain') if k in wx},
+             **({'wx_total':g['wx_total']} if isinstance(g.get('wx_total'),dict) else {})),'gs':r.get('gs')})
 json.dump({'updated':max(L(NL+'/meta.json').get('updated',''),''),'week':nfl.get('week'),'logos':LOGO,'inj':teams_inj,'rows':out,
   'lg':{f'{a}|{b}':round(v,2) for (a,b),v in lg.items()}},open('data/v2.json','w'))
 print(len(out),collections.Counter(r['market'] for r in out),sum(r['hl'] for r in out),sum(r['edge'] is not None for r in out))
