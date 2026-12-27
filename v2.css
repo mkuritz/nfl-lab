@@ -33,6 +33,9 @@ select.v2{background:var(--panel2);color:var(--txt);border:1px solid var(--line)
 .hl{font-size:9.5px;font-weight:900;letter-spacing:.06em;color:#04202a;background:var(--acc);border-radius:5px;padding:2px 6px}
 /* sheet */
 #v2s{position:fixed;inset:0;z-index:100;background:#000a;display:flex;justify-content:center;align-items:flex-end}@media(min-width:900px){#v2s{align-items:center}}
+/* Preview 1227: when the player profile sheet opens from inside the team pop-up (#nftpo, z-index 10001) or the matchup pop-up (#nmpo, z-index 10000),
+   lift it above them so it is visible. Closing the profile returns to the pop-up underneath, unchanged. With no pop-up open, #v2s keeps z-index 100. */
+body:has(#nftpo) #v2s,body:has(#nmpo) #v2s{z-index:10002}
 #v2s .sh{background:var(--bg);width:100%;max-width:860px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;border:1px solid var(--line)}@media(min-width:900px){#v2s .sh{border-radius:20px}}
 .hero{position:relative;overflow:hidden;padding:18px 16px 14px;background:linear-gradient(120deg,#0c1a38,#0a1226 70%);border-bottom:1px solid var(--line)}
 .hero .ghost{position:absolute;right:-30px;top:-20px;width:230px;opacity:.12;filter:drop-shadow(0 0 0 var(--tc))}
