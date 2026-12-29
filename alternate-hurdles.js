@@ -70,6 +70,10 @@ function recommendPassTdRung(row,thresholds){
 }
 
 window.LowHurdlesMath={evaluate,defaultFloor,select,poissonTail,projectedMean,recommendPassTdRung,PASS_TD_MIN_MODEL,PASS_TD_MIN_EMP,PASS_TD_MIN_EDGE};
+/* Stale notice: shown when the completed-log snapshot is older than 36 hours. Display only. */
+const LH_STALE_HOURS=36;
+function snapshotAgeHours(t){if(!t)return null;let s=String(t).trim().replace(' ','T');if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s))s+='Z';const ms=Date.parse(s);return Number.isFinite(ms)?(Date.now()-ms)/36e5:null}
+function staleNotice(t){const a=snapshotAgeHours(t);if(a==null||a<=LH_STALE_HOURS)return null;const days=Math.floor(a/24);return h('div',{class:'lhx-stale',role:'status',style:'display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;background:#1a2232;border:1px solid #3a465c;color:#f3d48a;font-size:13px;line-height:1.4;max-width:100%'},'Snapshot is stale: last updated '+time(t)+(days>=2?' ('+days+' days ago)':'')+'. Showing the last completed-log snapshot until the next daily refresh.')}
 const time=t=>t?new Date(t).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET':'Time unavailable';
 const short={Points:'Points',Rebounds:'Rebounds',Assists:'Assists',Threes:'Threes','Receiving yards':'Rec yards','Rushing yards':'Rush yards','Passing yards':'Pass yards','Passing TDs':'Pass TDs','Rush + Rec yards':'Rush + Rec','Kicking points':'Kick points',Receptions:'Receptions'};
 const result=(g,f)=>g.dnp?'DNP':g.value==null?'Missing':g.value>=f?'Clear':'Miss';
@@ -80,12 +84,12 @@ window.mountAlternateHurdles=async function(root,sport){
  if(!root||root.dataset.loaded)return;root.dataset.loaded='1';root.classList.add('lhx');if(sport==='nfl')document.documentElement.classList.add('lhx-active');
  if(!document.getElementById('lhx-css')){const link=document.createElement('link');link.id='lhx-css';link.rel='stylesheet';link.href='alternate-hurdles.css?v=1109passtd';document.head.append(link);}
  root.textContent='Loading player history…';
- let d;try{const res=await fetch('data/low_hurdles_alternates.json?v=1109passtd',{mode:'same-origin',credentials:'same-origin',redirect:'error'});if(!res.ok)throw Error();d=await res.json();}catch(e){root.textContent='Player logs unavailable. Please try again later. No streaks inferred.';return;}
+ let d;try{const res=await fetch('data/low_hurdles_alternates.json?v=1229lh-'+Math.floor(Date.now()/36e5),{mode:'same-origin',credentials:'same-origin',redirect:'error'});if(!res.ok)throw Error();d=await res.json();}catch(e){root.textContent='Player logs unavailable. Please try again later. No streaks inferred.';return;}
  const state={category:'',pos:'',floor:'',min:5,sort:'streak'};let page=0;
  const thr=d.thresholds||{};
  const chooser=(key,options,label)=>h('select',{'data-control':key,'aria-label':label},options.map(([value,label])=>h('option',{value},label)));
  root.replaceChildren(
-  h('div',{class:'lhx-top'},h('div',{},h('div',{class:'lhx-eyebrow'},'Player streaks · '+d.season),h('h2',{},'Low Hurdles'),h('p',{},'Find easier floors. Explore the games behind every streak. Passing TDs use a 1+/2+/3+ ladder with a calibrated recommendation.')),h('div',{class:'lhx-meta'},'Completed-log snapshot',h('br',{}),time(d.updated))),
+  h('div',{class:'lhx-top'},h('div',{},h('div',{class:'lhx-eyebrow'},'Player streaks · '+d.season),h('h2',{},'Low Hurdles'),h('p',{},'Find easier floors. Explore the games behind every streak. Passing TDs use a 1+/2+/3+ ladder with a calibrated recommendation.')),h('div',{class:'lhx-meta'},'Completed-log snapshot',h('br',{}),time(d.updated),staleNotice(d.updated))),
   h('span',{class:'lhx-label'},'Prop category'),h('div',{class:'lhx-chipbar','data-chips':'category'}),
   h('span',{class:'lhx-label'},'Position'),h('div',{class:'lhx-chipbar','data-chips':'pos'}),
   chooser('category',[['','All categories'],...d.categories.map(c=>[c,c])],'Category'),

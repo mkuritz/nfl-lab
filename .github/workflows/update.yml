@@ -82,6 +82,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python3 -m pip install -q --user --break-system-packages pandas pyarrow && python3 scripts/build_strengths_weaknesses.py || echo "strengths_weaknesses skipped"
+      - name: Low Hurdles (display only; rebuilds data/low_hurdles_alternates.json from Hub player logs + v2 week; 0 credits; keeps the existing file if the rebuild is empty or fails)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 scripts/build_low_hurdles_alternates.py
       - run: |
           git config user.name "sports-labs-bot"; git config user.email "actions@users.noreply.github.com"
           python3 scripts/srcscrub.py data; git add data; git diff --cached --quiet && exit 0

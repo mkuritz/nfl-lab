@@ -309,7 +309,14 @@ def build():
         thresholds={"min_model": MIN_MODEL, "min_emp": MIN_EMP, "min_edge": MIN_EDGE},
         rows=rows,
     )
-    (D / "low_hurdles_alternates.json").write_text(json.dumps(out, separators=(",", ":")) + "\n")
+    # Keep the existing file if a rebuild comes back empty (never blank the page).
+    if not rows:
+        print(SPORT, "rebuild returned 0 rows; keeping existing low_hurdles_alternates.json")
+        return
+    _out = D / "low_hurdles_alternates.json"
+    _tmp = D / "low_hurdles_alternates.json.tmp"
+    _tmp.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+    _tmp.replace(_out)
     print(SPORT, len(rows), {c: sum(r["category"] == c for r in rows) for c in cats})
     if SPORT == "nfl":
         from collections import Counter
