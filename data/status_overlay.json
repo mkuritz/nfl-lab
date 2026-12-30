@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-30T18:16:59Z",
-  "updated_et": "Dec 30, 2026 \u00b7 1:16 PM ET",
+  "updated": "2026-12-30T18:25:52Z",
+  "updated_et": "Dec 30, 2026 \u00b7 1:25 PM ET",
   "ttl_hours": 6,
-  "expires": "2026-12-31T00:16:59Z",
+  "expires": "2026-12-31T00:25:52Z",
   "note": "Display-only status overlay. Auto-built each NFL Hub data run. Official confirmed statuses override unconfirmed labels. Client hides labels when this file or a row is older than 6 hours.",
   "sources": [
     "early_injury_adjust",
@@ -21,10 +21,26 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Falcons head coach Kevin Stefanski said Wednesday that London remains in concussion protocol but is \"trending in the right direction,\". While London is considered day-to-day and looks to have shown improvem",
+      "note": "Falcons head coach Kevin Stefanski said Wednesday that London remains in concussion protocol but is \"trending in the right direction,\", per reports.",
       "as_of": "2026-12-30T17:16:00Z",
       "expires": "2026-12-30T23:16:00Z",
       "p_inactive": 0.48
+    },
+    {
+      "aid": "3915416",
+      "player": "DJ Moore",
+      "team": "BUF",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Moore (knee) will be deemed non-participant in Wednesday's walk-through, per reports.",
+      "as_of": "2026-12-30T17:29:00Z",
+      "expires": "2026-12-30T23:29:00Z",
+      "p_inactive": 0.38
     }
   ],
   "by_aid": {
@@ -39,10 +55,26 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Falcons head coach Kevin Stefanski said Wednesday that London remains in concussion protocol but is \"trending in the right direction,\". While London is considered day-to-day and looks to have shown improvem",
+      "note": "Falcons head coach Kevin Stefanski said Wednesday that London remains in concussion protocol but is \"trending in the right direction,\", per reports.",
       "as_of": "2026-12-30T17:16:00Z",
       "expires": "2026-12-30T23:16:00Z",
       "p_inactive": 0.48
+    },
+    "3915416": {
+      "aid": "3915416",
+      "player": "DJ Moore",
+      "team": "BUF",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Moore (knee) will be deemed non-participant in Wednesday's walk-through, per reports.",
+      "as_of": "2026-12-30T17:29:00Z",
+      "expires": "2026-12-30T23:29:00Z",
+      "p_inactive": 0.38
     }
   },
   "by_name": {
@@ -57,10 +89,26 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Falcons head coach Kevin Stefanski said Wednesday that London remains in concussion protocol but is \"trending in the right direction,\". While London is considered day-to-day and looks to have shown improvem",
+      "note": "Falcons head coach Kevin Stefanski said Wednesday that London remains in concussion protocol but is \"trending in the right direction,\", per reports.",
       "as_of": "2026-12-30T17:16:00Z",
       "expires": "2026-12-30T23:16:00Z",
       "p_inactive": 0.48
+    },
+    "dj moore": {
+      "aid": "3915416",
+      "player": "DJ Moore",
+      "team": "BUF",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Moore (knee) will be deemed non-participant in Wednesday's walk-through, per reports.",
+      "as_of": "2026-12-30T17:29:00Z",
+      "expires": "2026-12-30T23:29:00Z",
+      "p_inactive": 0.38
     }
   }
 }
