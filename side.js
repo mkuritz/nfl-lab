@@ -32,3 +32,20 @@
   side.addEventListener('click',function(e){if(e.target.tagName==='A'&&mob())set(false)});addEventListener('hashchange',draw);
   set(mob()?false:open,true);
 })();
+/* Preview 0101 (additive): sidebar links to in-page sections (Game Day, Storylines, Power Index, Headlines, Standings...)
+   land below the real fixed header. The anchor is often inside its card (e.g. #games is the grid under the Storylines heading),
+   so the whole card is placed just under the measured #v2bar height. Only runs for a plain #id that exists on this page;
+   panel hashes (#spots, #strengths, ...) and #player= links are left alone. Nothing else on the page is changed. */
+(function(){
+  function barH(){var b=document.getElementById('v2bar');if(!b)return 0;var s=getComputedStyle(b);if(s.position!=='fixed'&&s.position!=='sticky')return 0;var r=b.getBoundingClientRect();return r.top<=1?Math.max(0,r.bottom):0}
+  function target(){var h=location.hash.slice(1);if(!h||!/^[\w-]+$/.test(h)||/^player=/.test(h))return null;var el=document.getElementById(h);if(!el||el.closest('#hp-root'))return null;return el}
+  var busy=false;
+  function fix(tries){var el=target();if(!el)return;var card=el.closest('.card')||el;var hb=barH();if(!hb)return;
+    var top=card.getBoundingClientRect().top,want=hb+10;
+    if(Math.abs(top-want)>2&&!(scrollY+innerHeight>=document.documentElement.scrollHeight-2&&top<want)){scrollTo(0,Math.max(0,scrollY+top-want))}
+    if(tries>0)setTimeout(function(){fix(tries-1)},tries>6?250:600)}
+  function go(){if(busy)return;busy=true;setTimeout(function(){busy=false;fix(10)},60)}
+  addEventListener('hashchange',go);
+  addEventListener('load',function(){if(location.hash)go()});
+  if(document.readyState==='complete'){if(location.hash)go()}else document.addEventListener('DOMContentLoaded',function(){if(location.hash)setTimeout(go,300)});
+})();

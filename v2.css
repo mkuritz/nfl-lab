@@ -114,3 +114,7 @@ header#v2bar .in{border:0;border-radius:0;background:none}
    so the top-right #v2menu (opens Ask/search) shows a search icon instead of a second hamburger. Desktop unchanged. */
 @media(max-width:1199px){body:has(.sl-side) #v2menu{color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef2fa' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:20px 20px}
 body:has(.sl-side) #v2menu[aria-expanded="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef2fa' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}}
+/* Preview 0101 (additive): at phone widths the shared mobile helper shows its fallback menu button (.slm-fab, z-index 2147482000)
+   when the top-bar toggle is covered by an open player profile, and that button lands on the player's name.
+   Hide it only while a player profile (#v2s sheet or #nfpo) is open; it returns as soon as the profile closes. */
+html body:has(#v2s) .slm-fab,html body:has(#nfpo) .slm-fab{display:none!important}
