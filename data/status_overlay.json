@@ -1,8 +1,8 @@
 {
-  "updated": "2027-01-01T23:16:33Z",
-  "updated_et": "Jan 1, 2027 \u00b7 6:16 PM ET",
+  "updated": "2027-01-01T23:31:43Z",
+  "updated_et": "Jan 1, 2027 \u00b7 6:31 PM ET",
   "ttl_hours": 6,
-  "expires": "2027-01-02T05:16:33Z",
+  "expires": "2027-01-02T05:31:43Z",
   "note": "Display-only status overlay. Auto-built each NFL Hub data run. Official confirmed statuses override unconfirmed labels. Client hides labels when this file or a row is older than 6 hours.",
   "sources": [
     "early_injury_adjust",
@@ -33,7 +33,7 @@
       "watch": false,
       "unconfirmed": false,
       "confirmed": true,
-      "note": "With Waller missing a third straight game, Tommy Tremble gets another shot as Carolina's top pass-catching tight end.",
+      "note": "With Waller missing a third straight game, Tommy Tremble gets another shot as Carolina's top pass-catching tight end. Waller's next chance to see game action for the 9-6 team will arrive in Carolina's regular-season finale, Jan. 10 against the Falcons.",
       "as_of": "2027-01-01T22:45:00Z",
       "expires": "2027-01-02T04:45:00Z",
       "p_inactive": 0.38
@@ -93,7 +93,7 @@
       "watch": false,
       "unconfirmed": false,
       "confirmed": true,
-      "note": "With Waller missing a third straight game, Tommy Tremble gets another shot as Carolina's top pass-catching tight end.",
+      "note": "With Waller missing a third straight game, Tommy Tremble gets another shot as Carolina's top pass-catching tight end. Waller's next chance to see game action for the 9-6 team will arrive in Carolina's regular-season finale, Jan. 10 against the Falcons.",
       "as_of": "2027-01-01T22:45:00Z",
       "expires": "2027-01-02T04:45:00Z",
       "p_inactive": 0.38
@@ -153,7 +153,7 @@
       "watch": false,
       "unconfirmed": false,
       "confirmed": true,
-      "note": "With Waller missing a third straight game, Tommy Tremble gets another shot as Carolina's top pass-catching tight end.",
+      "note": "With Waller missing a third straight game, Tommy Tremble gets another shot as Carolina's top pass-catching tight end. Waller's next chance to see game action for the 9-6 team will arrive in Carolina's regular-season finale, Jan. 10 against the Falcons.",
       "as_of": "2027-01-01T22:45:00Z",
       "expires": "2027-01-02T04:45:00Z",
       "p_inactive": 0.38
