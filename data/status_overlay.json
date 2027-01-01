@@ -1,8 +1,8 @@
 {
-  "updated": "2027-01-01T01:21:08Z",
-  "updated_et": "Dec 31, 2026 \u00b7 8:21 PM ET",
+  "updated": "2027-01-01T01:26:15Z",
+  "updated_et": "Dec 31, 2026 \u00b7 8:26 PM ET",
   "ttl_hours": 6,
-  "expires": "2027-01-01T07:21:08Z",
+  "expires": "2027-01-01T07:26:15Z",
   "note": "Display-only status overlay. Auto-built each NFL Hub data run. Official confirmed statuses override unconfirmed labels. Client hides labels when this file or a row is older than 6 hours.",
   "sources": [
     "early_injury_adjust",
@@ -21,10 +21,10 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Falcons head coach Kevin Stefanski said Wednesday that London remains in concussion protocol but is \"trending in the right direction,\", per reports.",
+      "note": "London (concussion) was a full participant at Thursday's practice, per reports.",
       "as_of": "2026-12-31T20:58:00Z",
       "expires": "2027-01-01T02:58:00Z",
-      "p_inactive": 0.48
+      "p_inactive": 0.38
     },
     {
       "aid": "3915416",
@@ -37,9 +37,25 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Moore (knee) will be deemed a non-participant in Wednesday's walk-through, per reports.",
+      "note": "Moore (knee) remained listed as a non-participant in practice Thursday.",
       "as_of": "2026-12-31T21:51:00Z",
       "expires": "2027-01-01T03:51:00Z",
+      "p_inactive": 0.38
+    },
+    {
+      "aid": "2576925",
+      "player": "Darren Waller",
+      "team": "CAR",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Waller (knee) was a non-participant at Thursday's practice.",
+      "as_of": "2027-01-01T00:23:00Z",
+      "expires": "2027-01-01T06:23:00Z",
       "p_inactive": 0.38
     },
     {
@@ -53,10 +69,10 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Lamb (concussion) didn't take part in Wednesday's walkthrough, per reports.",
+      "note": "Lamb (concussion) was a non-participant at Thursday's practice, Patrik Walker of the Cowboys&#39; official site reports.",
       "as_of": "2026-12-31T21:25:00Z",
       "expires": "2027-01-01T03:25:00Z",
-      "p_inactive": 0.26
+      "p_inactive": 0.38
     },
     {
       "aid": "4686658",
@@ -69,9 +85,25 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Washington is still in concussion protocol and didn't practice Wednesday, per reports.",
+      "note": "Washington (concussion) didn't practice Thursday, per reports.",
       "as_of": "2026-12-31T22:33:00Z",
       "expires": "2027-01-01T04:33:00Z",
+      "p_inactive": 0.38
+    },
+    {
+      "aid": "4569682",
+      "player": "Audric Estime",
+      "team": "NO",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Estime (illness) was a non-participant at Thursday's practice.",
+      "as_of": "2026-12-31T21:55:00Z",
+      "expires": "2027-01-01T03:55:00Z",
       "p_inactive": 0.38
     },
     {
@@ -85,10 +117,10 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Charbonnet (concussion) practiced in full Wednesday, per reports.",
+      "note": "Charbonnet (concussion) was a full practice participant Thursday, per reports.",
       "as_of": "2027-01-01T00:00:00Z",
       "expires": "2027-01-01T06:00:00Z",
-      "p_inactive": 0.48
+      "p_inactive": 0.38
     },
     {
       "aid": "3126486",
@@ -119,10 +151,10 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Falcons head coach Kevin Stefanski said Wednesday that London remains in concussion protocol but is \"trending in the right direction,\", per reports.",
+      "note": "London (concussion) was a full participant at Thursday's practice, per reports.",
       "as_of": "2026-12-31T20:58:00Z",
       "expires": "2027-01-01T02:58:00Z",
-      "p_inactive": 0.48
+      "p_inactive": 0.38
     },
     "3915416": {
       "aid": "3915416",
@@ -135,9 +167,25 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Moore (knee) will be deemed a non-participant in Wednesday's walk-through, per reports.",
+      "note": "Moore (knee) remained listed as a non-participant in practice Thursday.",
       "as_of": "2026-12-31T21:51:00Z",
       "expires": "2027-01-01T03:51:00Z",
+      "p_inactive": 0.38
+    },
+    "2576925": {
+      "aid": "2576925",
+      "player": "Darren Waller",
+      "team": "CAR",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Waller (knee) was a non-participant at Thursday's practice.",
+      "as_of": "2027-01-01T00:23:00Z",
+      "expires": "2027-01-01T06:23:00Z",
       "p_inactive": 0.38
     },
     "4241389": {
@@ -151,10 +199,10 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Lamb (concussion) didn't take part in Wednesday's walkthrough, per reports.",
+      "note": "Lamb (concussion) was a non-participant at Thursday's practice, Patrik Walker of the Cowboys&#39; official site reports.",
       "as_of": "2026-12-31T21:25:00Z",
       "expires": "2027-01-01T03:25:00Z",
-      "p_inactive": 0.26
+      "p_inactive": 0.38
     },
     "4686658": {
       "aid": "4686658",
@@ -167,9 +215,25 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Washington is still in concussion protocol and didn't practice Wednesday, per reports.",
+      "note": "Washington (concussion) didn't practice Thursday, per reports.",
       "as_of": "2026-12-31T22:33:00Z",
       "expires": "2027-01-01T04:33:00Z",
+      "p_inactive": 0.38
+    },
+    "4569682": {
+      "aid": "4569682",
+      "player": "Audric Estime",
+      "team": "NO",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Estime (illness) was a non-participant at Thursday's practice.",
+      "as_of": "2026-12-31T21:55:00Z",
+      "expires": "2027-01-01T03:55:00Z",
       "p_inactive": 0.38
     },
     "4426385": {
@@ -183,10 +247,10 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Charbonnet (concussion) practiced in full Wednesday, per reports.",
+      "note": "Charbonnet (concussion) was a full practice participant Thursday, per reports.",
       "as_of": "2027-01-01T00:00:00Z",
       "expires": "2027-01-01T06:00:00Z",
-      "p_inactive": 0.48
+      "p_inactive": 0.38
     },
     "3126486": {
       "aid": "3126486",
@@ -217,10 +281,10 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Falcons head coach Kevin Stefanski said Wednesday that London remains in concussion protocol but is \"trending in the right direction,\", per reports.",
+      "note": "London (concussion) was a full participant at Thursday's practice, per reports.",
       "as_of": "2026-12-31T20:58:00Z",
       "expires": "2027-01-01T02:58:00Z",
-      "p_inactive": 0.48
+      "p_inactive": 0.38
     },
     "dj moore": {
       "aid": "3915416",
@@ -233,9 +297,25 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Moore (knee) will be deemed a non-participant in Wednesday's walk-through, per reports.",
+      "note": "Moore (knee) remained listed as a non-participant in practice Thursday.",
       "as_of": "2026-12-31T21:51:00Z",
       "expires": "2027-01-01T03:51:00Z",
+      "p_inactive": 0.38
+    },
+    "darren waller": {
+      "aid": "2576925",
+      "player": "Darren Waller",
+      "team": "CAR",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Waller (knee) was a non-participant at Thursday's practice.",
+      "as_of": "2027-01-01T00:23:00Z",
+      "expires": "2027-01-01T06:23:00Z",
       "p_inactive": 0.38
     },
     "ceedee lamb": {
@@ -249,10 +329,10 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Lamb (concussion) didn't take part in Wednesday's walkthrough, per reports.",
+      "note": "Lamb (concussion) was a non-participant at Thursday's practice, Patrik Walker of the Cowboys&#39; official site reports.",
       "as_of": "2026-12-31T21:25:00Z",
       "expires": "2027-01-01T03:25:00Z",
-      "p_inactive": 0.26
+      "p_inactive": 0.38
     },
     "mike washington jr.": {
       "aid": "4686658",
@@ -265,9 +345,25 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Washington is still in concussion protocol and didn't practice Wednesday, per reports.",
+      "note": "Washington (concussion) didn't practice Thursday, per reports.",
       "as_of": "2026-12-31T22:33:00Z",
       "expires": "2027-01-01T04:33:00Z",
+      "p_inactive": 0.38
+    },
+    "audric estime": {
+      "aid": "4569682",
+      "player": "Audric Estime",
+      "team": "NO",
+      "status": "Questionable",
+      "tags": [
+        "Watch"
+      ],
+      "watch": true,
+      "unconfirmed": false,
+      "confirmed": false,
+      "note": "Estime (illness) was a non-participant at Thursday's practice.",
+      "as_of": "2026-12-31T21:55:00Z",
+      "expires": "2027-01-01T03:55:00Z",
       "p_inactive": 0.38
     },
     "zach charbonnet": {
@@ -281,10 +377,10 @@
       "watch": true,
       "unconfirmed": false,
       "confirmed": false,
-      "note": "Charbonnet (concussion) practiced in full Wednesday, per reports.",
+      "note": "Charbonnet (concussion) was a full practice participant Thursday, per reports.",
       "as_of": "2027-01-01T00:00:00Z",
       "expires": "2027-01-01T06:00:00Z",
-      "p_inactive": 0.48
+      "p_inactive": 0.38
     },
     "deebo samuel sr.": {
       "aid": "3126486",
