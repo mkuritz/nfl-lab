@@ -89,7 +89,7 @@ window.mountAlternateHurdles=async function(root,sport){
  const thr=d.thresholds||{};
  const chooser=(key,options,label)=>h('select',{'data-control':key,'aria-label':label},options.map(([value,label])=>h('option',{value},label)));
  root.replaceChildren(
-  h('div',{class:'lhx-top'},h('div',{},h('div',{class:'lhx-eyebrow'},'Player streaks · '+d.season),h('h2',{},'Low Hurdles'),h('p',{},'Find easier floors. Explore the games behind every streak. Passing TDs use a 1+/2+/3+ ladder with a calibrated recommendation.')),h('div',{class:'lhx-meta'},'Completed-log snapshot',h('br',{}),time(d.updated),staleNotice(d.updated))),
+  h('div',{class:'lhx-top'},h('div',{},h('div',{class:'lhx-eyebrow'},'Player streaks · '+d.season),h('h2',{},'Low Hurdles'),h('p',{},'Find easier floors. Explore the games behind every streak. Passing TDs use a 1+/2+/3+ ladder with a calibrated highlight.')),h('div',{class:'lhx-meta'},'Completed-log snapshot',h('br',{}),time(d.updated),staleNotice(d.updated))),
   h('span',{class:'lhx-label'},'Prop category'),h('div',{class:'lhx-chipbar','data-chips':'category'}),
   h('span',{class:'lhx-label'},'Position'),h('div',{class:'lhx-chipbar','data-chips':'pos'}),
   chooser('category',[['','All categories'],...d.categories.map(c=>[c,c])],'Category'),
@@ -104,9 +104,9 @@ window.mountAlternateHurdles=async function(root,sport){
   h('div',{'data-rows':'',class:'lhx-grid cand-grid'}),
   h('details',{class:'lhx-grade','data-results':''},
    h('summary',{},'Passing TD ladder results · consolidated'),
-   h('div',{class:'lhx-grade-body'},'Select Passing TDs to see Week 9 (Nov 8 finals) ladder backtest for recommended rungs.')
+   h('div',{class:'lhx-grade-body'},'Select Passing TDs to see Week 9 (Nov 8 finals) ladder backtest for highlighted rungs.')
   ),
-  h('details',{},h('summary',{},'How floors, streaks & hit rates work'),h('p',{},'Statistical floors—not necessarily available betting markets. Auto picks each player’s highest easy preset clearing the selected minimum; changing the minimum can change that floor. A manual floor applies the same number to every filtered row, so choose one category for consistent units.'),h('p',{},'Passing TDs: Poisson from the projected per-game mean (0.65×L10 + 0.35×season). Recommend the highest of 1+/2+/3+ that clears model ≥60%, L10 ≥60%, and +2% edge when a live alt price exists. Switch rungs with the dark pills. Missing alt prices are disclosed; existing Highlighted plays and estimators are unchanged.'),h('p',{},'Only '+d.season+' completed logs in this snapshot are used, not live totals. Missing totals stop a run and are excluded from known-game hit rates; zeros count as misses. Explicit DNPs and byes do not count as played games. Injury designations do not confirm participation. Historical streaks do not guarantee future results.'))
+  h('details',{},h('summary',{},'How floors, streaks & hit rates work'),h('p',{},'Statistical floors—not necessarily available betting markets. Auto picks each player’s highest easy preset clearing the selected minimum; changing the minimum can change that floor. A manual floor applies the same number to every filtered row, so choose one category for consistent units.'),h('p',{},'Passing TDs: Poisson from the projected per-game mean (0.65×L10 + 0.35×season). Highlight the highest of 1+/2+/3+ that clears model ≥60%, L10 ≥60%, and +2% edge when a live alt price exists. Switch rungs with the dark pills. Missing alt prices are disclosed; existing Highlighted plays and estimators are unchanged.'),h('p',{},'Only '+d.season+' completed logs in this snapshot are used, not live totals. Missing totals stop a run and are excluded from known-game hit rates; zeros count as misses. Explicit DNPs and byes do not count as played games. Injury designations do not confirm participation. Historical streaks do not guarantee future results.'))
  );
 
  function chips(key,values){
@@ -124,7 +124,7 @@ window.mountAlternateHurdles=async function(root,sport){
    const btn=document.createElement('button');btn.type='button';btn.className='lhx-rung';btn.dataset.rung=k;
    const pressed=k===''?state.floor==='':String(state.floor)===k;
    btn.setAttribute('aria-pressed',String(pressed));
-   btn.textContent=k===''?'Auto · recommended':k+'+ Pass TDs';
+   btn.textContent=k===''?'Auto · highlighted':k+'+ Pass TDs';
    btn.onclick=()=>{state.floor=k;floorInput.value=k;page=0;render();syncRungBar();};
    return btn;
   });
@@ -147,11 +147,11 @@ window.mountAlternateHurdles=async function(root,sport){
   add('p',r.floor+'+ '+r.category+' · '+r.streak+' straight clears · Season: '+r.hits+'/'+r.n+' ('+(r.n?Math.round(100*r.hits/r.n):0)+'%)');
   if(r.category==='Passing TDs'){
    const ladder=recommendPassTdRung(r,thr);
-   add('p','Projected mean '+((ladder.mu!=null)?ladder.mu.toFixed(2):'—')+' pass TD/g · Recommended '+ladder.recommend+'+ (model ≥60% · L10 ≥60% · +2% edge when priced).');
+   add('p','Projected mean '+((ladder.mu!=null)?ladder.mu.toFixed(2):'—')+' pass TD/g · Highlighted '+ladder.recommend+'+ (model ≥60% · L10 ≥60% · +2% edge when priced).');
    const lad=add('div','');lad.className='lhx-ladder';
    for(const rg of ladder.rungs){
     const pill=document.createElement('div');pill.className='lhx-ladder-row'+(rg.k===r.floor?' on':'')+(rg.clears?' clears':'');
-    pill.textContent=rg.k+'+ · model '+pct(rg.p)+(rg.price!=null?' · '+am(rg.price):' · price n/a')+(rg.edge!=null?' · edge '+(rg.edge*100).toFixed(1)+'%':'')+(rg.k===ladder.recommend?' · recommended':'');
+    pill.textContent=rg.k+'+ · model '+pct(rg.p)+(rg.price!=null?' · '+am(rg.price):' · price n/a')+(rg.edge!=null?' · edge '+(rg.edge*100).toFixed(1)+'%':'')+(rg.k===ladder.recommend?' · highlighted':'');
     lad.append(pill);
    }
    dialog.append(lad);
@@ -186,7 +186,7 @@ window.mountAlternateHurdles=async function(root,sport){
   }
   const summary=document.createElement('p');
   const recPct=nRec?Math.round(100*hRec/nRec):0;
-  if(n1){summary.textContent='Week '+week+' finals (Nov 8): of '+n1+' QBs who hit 1+ Pass TDs, '+h2+' ('+Math.round(100*h2/n1)+'%) also hit 2+ and '+h3+' ('+Math.round(100*h3/n1)+'%) hit 3+. Recommended-rung record '+hRec+'-'+(nRec-hRec)+' ('+recPct+'%).';}
+  if(n1){summary.textContent='Week '+week+' finals (Nov 8): of '+n1+' QBs who hit 1+ Pass TDs, '+h2+' ('+Math.round(100*h2/n1)+'%) also hit 2+ and '+h3+' ('+Math.round(100*h3/n1)+'%) hit 3+. Highlighted-rung record '+hRec+'-'+(nRec-hRec)+' ('+recPct+'%).';}
   else{summary.textContent='Week 9 Passing TD finals not found in this snapshot.';}
   const list=document.createElement('div');list.className='lhx-grade-list';
   for(const L of lines.sort((a,b)=>b.td-a.td||a.name.localeCompare(b.name))){
@@ -202,7 +202,7 @@ window.mountAlternateHurdles=async function(root,sport){
   if(!Number.isInteger(Number(state.min))||state.min<1||(state.floor!==''&&(!Number.isInteger(Number(state.floor))||Number(state.floor)<1))){root.querySelector('[data-count]').textContent='Enter positive whole numbers for floor and minimum games.';root.querySelector('[data-rows]').replaceChildren();return;}
   const rows=select(d.rows,state),shown=rows;
   const oldGrid=root.querySelector('[data-rows]');const fresh=oldGrid.cloneNode(false);fresh.className='lhx-grid cand-grid';oldGrid.replaceWith(fresh);
-  const passNote=state.category==='Passing TDs'?(state.floor===''?'Auto = calibrated recommend rung':'Manual '+state.floor+'+ Pass TDs'):(state.floor===''?'Individual auto floors':state.floor+'+ manual floor');
+  const passNote=state.category==='Passing TDs'?(state.floor===''?'Auto = calibrated highlighted rung':'Manual '+state.floor+'+ Pass TDs'):(state.floor===''?'Individual auto floors':state.floor+'+ manual floor');
   root.querySelector('[data-count]').textContent=rows.length+' player/category rows · '+new Set(rows.map(r=>r.id)).size+' players';
   root.querySelector('[data-page-note]').textContent=passNote;
   root.querySelector('[data-floor-note]').textContent=state.category==='Passing TDs'?(state.floor===''?'Auto uses the highest 1+/2+/3+ rung that clears model ≥60%, L10 ≥60%, and +2% edge when priced.':'Showing every QB at '+state.floor+'+ Passing TDs.'):(state.floor===''?'Blank = each player’s highest qualifying easy preset.':state.category?'Same '+state.floor+'+ '+state.category.toLowerCase()+' floor for all shown players.':'Same number across all categories. Select one for consistent units.');
@@ -215,7 +215,7 @@ window.mountAlternateHurdles=async function(root,sport){
     const on=r.floor===k;
     return h('button',{type:'button',class:'lhx-rung'+(on?' on':'')+(k===ladder.recommend?' rec':''),'data-card-rung':String(k),'aria-pressed':String(on),title:pct(rg.p)+(rg.clears?' clears':'')},k+'+');
    })) : null;
-   const recBadge=ladder?h('div',{class:'lhx-rec'},'Recommended '+ladder.recommend+'+ · μ '+(ladder.mu!=null?ladder.mu.toFixed(2):'—')+' · model '+pct((ladder.rungs.find(x=>x.k===r.floor)||{}).p)):null;
+   const recBadge=ladder?h('div',{class:'lhx-rec'},'Highlighted '+ladder.recommend+'+ · μ '+(ladder.mu!=null?ladder.mu.toFixed(2):'—')+' · model '+pct((ladder.rungs.find(x=>x.k===r.floor)||{}).p)):null;
    const priceNote=ladder?(function(){
     const rg=ladder.rungs.find(x=>x.k===r.floor);
     if(!rg)return null;
